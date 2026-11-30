@@ -1,0 +1,13 @@
+{{/* Cloudflare Web Analytics beacon. Token comes from config/_default/params.toml:
+     [cloudflareAnalytics]
+       token = "..."                                   site: https://dash.cloudflare.com -> Web Analytics
+     Renders nothing when the token is unset.                           */}}
+{{ with site.Params.cloudflareAnalytics.token }}
+  <!-- Cloudflare Web Analytics -->
+  <script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "{{ . }}"}'
+  ></script>
+  <!-- End Cloudflare Web Analytics -->
+{{ end }}

@@ -57,3 +57,7 @@ fingerprintAlgorithm = "sha256"
 
 [sitemap]
   excludedKinds = ["taxonomy", "term"]
+
+# Cloudflare Web Analytics (cookieless; token is public by design)
+[cloudflareAnalytics]
+  token = "1890b6f9a9c74e8883c8dcd8d3fb2ce0"
