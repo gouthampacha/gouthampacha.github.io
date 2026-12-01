@@ -1,3 +1,32 @@
+{{/* Custom head extensions: Person JSON-LD and Cloudflare Web Analytics.
+     (RSS autodiscovery is handled natively by the theme.) */}}
+
+{{/* Person structured data with sameAs (homepage only) */}}
+{{ if .IsHome }}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ site.Language.Params.Author.name | safeJS }}",
+    "url": "{{ site.BaseURL }}",
+    "jobTitle": "Principal Software Engineer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Red Hat"
+    },
+    "description": "{{ site.Language.Params.description | safeJS }}",
+    "image": "{{ printf "%simg/profile.jpg" site.BaseURL }}",
+    "sameAs": [
+      "https://github.com/gouthampacha",
+      "https://www.linkedin.com/in/gouthampacha",
+      "https://x.com/gpacharavi",
+      "https://www.openstack.org/community/members/profile/35705/goutham-pacharavi",
+      "https://review.opendev.org/q/owner:gouthamr"
+    ]
+  }
+  </script>
+{{ end }}
+
 {{/* Cloudflare Web Analytics beacon. Token comes from config/_default/params.toml:
      [cloudflareAnalytics]
        token = "..."                                   site: https://dash.cloudflare.com -> Web Analytics

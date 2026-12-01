@@ -42,7 +42,7 @@ fingerprintAlgorithm = "sha256"
   showTaxonomies = true
   showWordCount = false
   showComments = false
-  sharingLinks = ["linkedin", "x-twitter", "reddit", "email"]
+  sharingLinks = []
 
 [list]
   showBreadcrumbs = true
